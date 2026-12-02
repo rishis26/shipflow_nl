@@ -1,168 +1,128 @@
-# ==========================================
-# SHIPFLOW NL — Git Ignore
-# ==========================================
-
-# ---------- Environment & Secrets ----------
+# Secrets
 .env
 .env.*
 !.env.example
 !.env.template
+.aws/
+.ssh/
+credentials/
+secrets/
 *.pem
 *.key
 *.p12
 *.pfx
-*.cer
 *.crt
-secrets/
-credentials/
-.aws/
-.ssh/
+*.cer
 
-# ---------- Python ----------
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
 build/
 dist/
-wheels/
 *.egg-info/
 .eggs/
-pip-wheel-metadata/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.tox/
-.nox/
 .coverage
-.coverage.*
 htmlcov/
-site/
-.pytype/
 
-# ---------- Virtual Environments ----------
+# Virtual environments
 .venv/
 venv/
 env/
-ENV/
-.python-version
 
-# ---------- Jupyter ----------
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/
-
-# ---------- MLX / Hugging Face ----------
+# ML models and weights
 models/
-checkpoints/
 adapters/
+checkpoints/
 *.safetensors
 *.gguf
 *.ggml
 *.pt
 *.pth
-*.bin
 *.onnx
 *.mlx
 *.npz
 *.npy
+*.bin
 
-# Keep model configuration and documentation
-!configs/
-!configs/*.yaml
-!configs/*.yml
-!configs/*.json
+# Hugging Face / MLX caches
+.cache/
+.cache/huggingface/
+wandb/
+mlruns/
+runs/
+tensorboard/
 
-# ---------- Training Outputs ----------
+# Generated datasets
+data/raw/
+data/interim/
+data/processed/
+data/drafts/
+data/cache/
+data/tmp/
+*.jsonl
+*.parquet
+*.arrow
+
+# Generated reports and predictions
+reports/**/*.json
+reports/**/*.jsonl
+reports/**/*.csv
+reports/**/*.log
+reports/**/*.txt
+
+# Training logs
 logs/
 *.log
 *.log.*
 *.prof
 *.trace
-tensorboard/
-wandb/
-mlruns/
-runs/
 
-# ---------- Generated Datasets ----------
-data/raw/
-data/interim/
-data/processed/
-data/cache/
-data/tmp/
-*.parquet
-*.arrow
-*.feather
-
-# Keep dataset documentation and manifests
-!data/README.md
-!data/**/README.md
-!data/**/*.md
-
-# ---------- Reports & Generated Predictions ----------
-reports/**/*.json
-reports/**/*.csv
-reports/**/*.jsonl
-reports/**/*.txt
-reports/**/*.log
-
-# Keep report documentation
-!reports/README.md
-!reports/**/*.md
-
-# ---------- Caches ----------
-.cache/
-cache/
-tmp/
-temp/
-*.tmp
-*.temp
-
-# ---------- macOS ----------
+# macOS
 .DS_Store
 .AppleDouble
+.Spotlight-V100
 .LSOverride
 ._*
-.Spotlight-V100
-.Trashes
-.fseventsd
-.VolumeIcon.icns
 
-# ---------- Editors & IDEs ----------
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-.project
-.classpath
-.settings/
 
-# ---------- Antigravity ----------
+# Antigravity
 .agy/
 .antigravity/
+.gemini/
 
-# ---------- Node.js (if frontend is added) ----------
+# Node
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-.npm/
 .next/
-.nuxt/
-.output/
 .vercel/
 .turbo/
-coverage/
 
-# ---------- Docker ----------
-.docker/
-docker-compose.override.yml
-
-# ---------- Miscellaneous ----------
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
 *.bak
-*.backup
 *.orig
 *.rej
 *.old
-*.DS_Store
+
+# Additional private project data
+data/archive/
+
+# Keep internal audit and training reports private (use /* so negation works)
+reports/*
+!reports/README.md
+
+# Local automation script
+commit_files.sh
