@@ -1,0 +1,32 @@
+# ShipFlow NL — Controlled Diagnostic Smoke Test Configuration (MLX-LM 0.32.2)
+# Preserves configs/lora_shipflow_v1.yaml, datasets, and production adapters untouched.
+# Uses reduced footprint + bounded val_batches=10 to isolate and benchmark iteration 1.
+
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: "lora"
+optimizer: "adamw"
+optimizer_config:
+  adamw: {}
+data: "data/processed/shipflow_v3_1"
+seed: 42
+num_layers: 2
+batch_size: 1
+iters: 10
+val_batches: 10
+learning_rate: 0.00001
+steps_per_report: 1
+steps_per_eval: 10
+resume_adapter_file: null
+adapter_path: "models/adapters/shipflow_diag_smoke"
+save_every: 10
+test: false
+test_batches: 10
+max_seq_length: 256
+grad_checkpoint: true
+grad_accumulation_steps: 1
+mask_prompt: true
+lora_parameters:
+  rank: 8
+  dropout: 0.05
+  scale: 20.0
