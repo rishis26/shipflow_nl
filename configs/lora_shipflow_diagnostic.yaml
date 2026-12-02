@@ -1,0 +1,22 @@
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+fine_tune_type: lora
+
+data: data/processed/shipflow_v3_1
+train: true
+seed: 42
+
+batch_size: 1
+iters: 10
+val_batches: 2
+learning_rate: 0.00001
+steps_per_report: 1
+steps_per_eval: 5
+save_every: 5
+max_seq_length: 256
+grad_checkpoint: true
+grad_accumulation_steps: 1
+mask_prompt: true
+
+num_layers: 2
+
+adapter_path: models/adapters/shipflow_diagnostic
