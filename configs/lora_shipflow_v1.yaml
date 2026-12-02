@@ -1,0 +1,33 @@
+# ShipFlow NL v3.1 — LoRA Training Configuration for MLX-LM 0.32.2
+# Target hardware: Apple Silicon M1, 8 GB unified memory
+# Base model: mlx-community/Qwen2.5-1.5B-Instruct-4bit (cached locally)
+# All fields verified directly against mlx_lm/lora.py CONFIG_DEFAULTS (0.32.2).
+
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: "lora"
+optimizer: "adamw"
+optimizer_config:
+  adamw: {}
+data: "data/processed/shipflow_v3_1"
+seed: 42
+num_layers: 8
+batch_size: 1
+iters: 1400
+val_batches: -1
+learning_rate: 0.00001
+steps_per_report: 20
+steps_per_eval: 200
+resume_adapter_file: null
+adapter_path: "models/adapters/shipflow_qwen25_1.5b_v1"
+save_every: 200
+test: false
+test_batches: -1
+max_seq_length: 512
+grad_checkpoint: true
+grad_accumulation_steps: 8
+mask_prompt: true
+lora_parameters:
+  rank: 8
+  dropout: 0.05
+  scale: 20.0
